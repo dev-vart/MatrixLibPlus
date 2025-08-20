@@ -1,0 +1,34 @@
+#ifndef S21_MATRIX_EXCEPTION
+#define S21_MATRIX_EXCEPTION
+
+#include <exception>
+#include <string>
+
+class S21MatrixException : public std::exception {
+ protected:
+  std::string message;
+
+ public:
+  explicit S21MatrixException(const std::string& msg = "") : message(msg) {}
+  virtual const char* what() const noexcept override { return message.c_str(); }
+};
+
+class S21MatrixInvalidError : public S21MatrixException {
+ public:
+  explicit S21MatrixInvalidError(const std::string& msg = "")
+      : S21MatrixException(msg) {}
+};
+
+class S21MatrixCalcError : public S21MatrixException {
+ public:
+  explicit S21MatrixCalcError(const std::string& msg = "")
+      : S21MatrixException(msg) {}
+};
+
+class S21MatrixBadAlloc : public S21MatrixException {
+ public:
+  explicit S21MatrixBadAlloc(const std::string& msg = "")
+      : S21MatrixException(msg) {}
+};
+
+#endif

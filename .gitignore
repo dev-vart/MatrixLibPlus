@@ -54,3 +54,10 @@ dkms.conf
 .DS_Store
 .DS_Store?
 ._*
+
+# other files
+*.out
+test.cpp
+*.check
+src/tests/fake_alloc.h
+src/tests/input_test.txt

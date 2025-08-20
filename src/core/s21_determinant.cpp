@@ -1,5 +1,7 @@
 #include "../s21_matrix_oop.h"
 
+double S21Matrix::Determinant() {}
+
 // double s21_determinant_recursive(matrix_t *A, int *exit_code);
 
 // int s21_determinant(matrix_t *A, double *result) {

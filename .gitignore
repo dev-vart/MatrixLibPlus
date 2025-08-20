@@ -61,3 +61,4 @@ test.cpp
 *.check
 src/tests/fake_alloc.h
 src/tests/input_test.txt
+Makefile

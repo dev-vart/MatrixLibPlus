@@ -2,6 +2,8 @@
 
 #include "../s21_matrix_oop.h"
 
+bool S21Matrix::EqMatrix(const S21Matrix& other) {}
+
 // int s21_eq_matrix(matrix_t *A, matrix_t *B) {
 //   int exit_code = SUCCESS;
 //   if (!s21_is_valid_matrix(A) || !s21_is_valid_matrix(B)) {

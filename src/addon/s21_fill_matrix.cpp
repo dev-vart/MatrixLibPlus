@@ -1,5 +1,7 @@
 #include "../s21_matrix_oop.h"
 
+void S21Matrix::Fill(const double num) {}
+
 // int s21_fill_matrix(matrix_t *A, double num, matrix_t *result) {
 //   int exit_code = OK;
 //   if (!s21_is_valid_matrix(A) || !result) {

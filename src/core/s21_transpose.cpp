@@ -1,5 +1,7 @@
 #include "../s21_matrix_oop.h"
 
+S21Matrix S21Matrix::Transpose() {}
+
 // int s21_transpose(matrix_t *A, matrix_t *result) {
 //   int exit_code = OK;
 //   if (!s21_is_valid_matrix(A) || !result) {

@@ -27,7 +27,7 @@ class S21Matrix {
   S21Matrix(int rows, int cols);      // ✅
   S21Matrix(const S21Matrix& other);  // ❌
   S21Matrix(S21Matrix&& other);       // ❌
-  ~S21Matrix();                       // ❌
+  ~S21Matrix();                       // ✅
 
   // core funcs
   bool EqMatrix(const S21Matrix& other);   // ❌
@@ -46,8 +46,8 @@ class S21Matrix {
   void Input();                 // ❌
   bool IsValid();               // ❌
 
- private:
-  void FreeRows(int rows);
+  //  private:
+  // void FreeRows(int rows);
 };
 
 #endif

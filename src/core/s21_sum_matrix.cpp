@@ -1,5 +1,7 @@
 #include "../s21_matrix_oop.h"
 
+void S21Matrix::SumMatrix(const S21Matrix& other) {}
+
 // int s21_sum_matrix(matrix_t *A, matrix_t *B, matrix_t *result) {
 //   int exit_code = OK;
 //   if (!s21_is_valid_matrix(A) || !s21_is_valid_matrix(B) || !result) {

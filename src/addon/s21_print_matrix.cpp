@@ -2,6 +2,8 @@
 
 #include "../s21_matrix_oop.h"
 
+void S21Matrix::Print() {}
+
 // int s21_print_matrix(matrix_t *A) {
 //   int exit_code = OK;
 //   if (!s21_is_valid_matrix(A)) {

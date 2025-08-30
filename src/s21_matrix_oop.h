@@ -20,22 +20,22 @@ class S21Matrix {
   double** matrix_;
 
  public:
-  S21Matrix();                        // ❌
+  S21Matrix() noexcept;               // ❌
   S21Matrix(int rows, int cols);      // ✅
   S21Matrix(const S21Matrix& other);  // ❌
   S21Matrix(S21Matrix&& other);       // ❌
-  ~S21Matrix();                       // ✅
+  ~S21Matrix() noexcept;              // ✅
 
   // core funcs
-  bool EqMatrix(const S21Matrix& other) const;  // ✅
-  void SumMatrix(const S21Matrix& other);       // ❌
-  void SubMatrix(const S21Matrix& other);       // ❌
-  void MulNumber(const double num);             // ❌
-  void MulMatrix(const S21Matrix& other);       // ❌
-  S21Matrix Transpose() const;                  // ❌
-  S21Matrix CalcComplements() const;            // ❌
-  double Determinant() const;                   // ❌
-  S21Matrix InverseMatrix() const;              // ❌
+  bool EqMatrix(const S21Matrix& other) const noexcept;  // ✅
+  void SumMatrix(const S21Matrix& other);                // ❌
+  void SubMatrix(const S21Matrix& other);                // ❌
+  void MulNumber(const double num);                      // ❌
+  void MulMatrix(const S21Matrix& other);                // ❌
+  S21Matrix Transpose() const;                           // ❌
+  S21Matrix CalcComplements() const;                     // ❌
+  double Determinant() const;                            // ❌
+  S21Matrix InverseMatrix() const;                       // ❌
 
   // addon funcs
   void Fill(const double num);  // ❌

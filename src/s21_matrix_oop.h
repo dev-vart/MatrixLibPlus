@@ -60,7 +60,9 @@ class S21Matrix {
   void Print() const noexcept;           // ✅
   bool IsValid() const noexcept;         // ❌
 
-  //  private:
+ private:
+  void AllocMatrix() noexcept;  // ✅
+  void FreeMatrix() noexcept;   // ✅
   // void FreeRows(int rows);
 };
 

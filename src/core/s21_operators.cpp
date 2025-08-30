@@ -10,8 +10,11 @@ S21Matrix& S21Matrix::operator=(const S21Matrix& other) noexcept {
     return *this;
   }
 
+  FreeMatrix();
+
   rows_ = other.rows_;
   cols_ = other.cols_;
+  AllocMatrix();
 
   for (int i = 0; i < rows_; ++i) {
     for (int j = 0; j < cols_; ++j) {
@@ -26,6 +29,8 @@ S21Matrix& S21Matrix::operator=(S21Matrix&& other) noexcept {
   if (this == &other) {
     return *this;
   }
+
+  FreeMatrix();
 
   rows_ = other.rows_;
   cols_ = other.cols_;
@@ -76,7 +81,7 @@ bool S21Matrix::operator==(const S21Matrix& other) const {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
     return false;
   }
-  
+
   for (int i = 0; i < rows_; ++i) {
     for (int j = 0; j < cols_; ++j) {
       if (std::fabs(matrix_[i][j] - other.matrix_[i][j]) > kEpsilon) {

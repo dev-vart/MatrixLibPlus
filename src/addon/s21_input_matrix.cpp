@@ -2,7 +2,7 @@
 
 #include "../s21_matrix_oop.h"
 
-void S21Matrix::Input() {}
+void S21Matrix::Input() noexcept {}
 
 // int s21_input_matrix(matrix_t *A, matrix_t *result) {
 //   int exit_code = OK;

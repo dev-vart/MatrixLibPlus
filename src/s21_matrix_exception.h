@@ -25,6 +25,12 @@ class S21MatrixCalcError : public S21MatrixException {
       : S21MatrixException(msg) {}
 };
 
+class S21MatrixDifferSize : public S21MatrixCalcError {
+ public:
+  explicit S21MatrixDifferSize(const std::string& msg = "")
+      : S21MatrixCalcError(msg) {}
+};
+
 class S21MatrixBadAlloc : public S21MatrixException {
  public:
   explicit S21MatrixBadAlloc(const std::string& msg = "")

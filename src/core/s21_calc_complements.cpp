@@ -1,6 +1,6 @@
 #include "../s21_matrix_oop.h"
 
-S21Matrix S21Matrix::CalcComplements() {}
+S21Matrix S21Matrix::CalcComplements() const { return {}; }
 
 // int s21_calc_complements(matrix_t *A, matrix_t *result) {
 //   int exit_code = OK;

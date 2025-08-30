@@ -1,6 +1,6 @@
 #include "../s21_matrix_oop.h"
 
-S21Matrix S21Matrix::InverseMatrix() {}
+S21Matrix S21Matrix::InverseMatrix() const { return {}; }
 
 // int s21_inverse_matrix(matrix_t *A, matrix_t *result) {
 //   int exit_code = OK;

@@ -2,7 +2,7 @@
 
 #include "../s21_matrix_oop.h"
 
-void S21Matrix::Print() {}
+void S21Matrix::Print() const {}
 
 // int s21_print_matrix(matrix_t *A) {
 //   int exit_code = OK;

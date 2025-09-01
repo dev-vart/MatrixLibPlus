@@ -38,11 +38,11 @@ class S21Matrix {
   void SubMatrix(const S21Matrix& other);                        // ✅
   void MulNumber(const double num);                              // ✅
   void MulMatrix(const S21Matrix& other);                        // ✅
-  S21Matrix Transpose() const noexcept;                          // ❌
+  S21Matrix Transpose() const noexcept;                          // ✅
   S21Matrix CalcComplements() const;                             // ❌
-  double Determinant() const;                                    // ❌
+  double Determinant() const;                                    // ✅
   S21Matrix InverseMatrix() const;                               // ❌
-  S21Matrix MinorMatrix(const int row, const int column) const;  // ❌
+  S21Matrix MinorMatrix(const int row, const int column) const;  // ✅
 
   // operators
   S21Matrix& operator=(const S21Matrix& other) noexcept;  // ✅
@@ -58,7 +58,7 @@ class S21Matrix {
 
   // addon funcs
   void Fill(const double num) noexcept;  // ✅
-  void Input() noexcept;                 // ❌
+  void Input() noexcept;                 // ✅
   void Print() const noexcept;           // ✅
   bool IsValid() const noexcept;         // ❌
 
@@ -69,7 +69,7 @@ class S21Matrix {
   double ValidInputHelper() const noexcept;  // ✅
   S21Matrix MinorCalcHelper(const int row,
                             const int col) const noexcept;            // ✅
-  double DeterminantRecursiveHelper() const;                          // ❌
+  double DeterminantRecursiveHelper() const;                          // ✅
   double DeterminantSize2() const noexcept;                           // ✅
   double DeterminantSize3() const noexcept;                           // ✅
   double DeterminantSizeLarge(const int matrix_size) const noexcept;  // ✅

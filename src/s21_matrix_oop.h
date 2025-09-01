@@ -2,7 +2,7 @@
 #define S21_MATRIX_OOP_H
 
 // #include <cmath>     // UNCOMMENT LATER
-// #include <iostream>  // UNCOMMENT LATER
+#include <iostream>  // UNCOMMENT LATER
 
 // #include "s21_matrix_exception.h"  // UNCOMMENT LATER
 
@@ -25,6 +25,7 @@ class S21Matrix {
   double** matrix_;
 
  public:
+  // constructors destructors
   S21Matrix() noexcept;               // ✅
   S21Matrix(int rows, int cols);      // ✅
   S21Matrix(const S21Matrix& other);  // ❌
@@ -32,15 +33,16 @@ class S21Matrix {
   ~S21Matrix() noexcept;              // ✅
 
   // core funcs
-  bool EqMatrix(const S21Matrix& other) const noexcept;  // ✅
-  void SumMatrix(const S21Matrix& other);                // ✅
-  void SubMatrix(const S21Matrix& other);                // ✅
-  void MulNumber(const double num);                      // ✅
-  void MulMatrix(const S21Matrix& other);                // ✅
-  S21Matrix Transpose() const;                           // ❌
-  S21Matrix CalcComplements() const;                     // ❌
-  double Determinant() const;                            // ❌
-  S21Matrix InverseMatrix() const;                       // ❌
+  bool EqMatrix(const S21Matrix& other) const noexcept;          // ✅
+  void SumMatrix(const S21Matrix& other);                        // ✅
+  void SubMatrix(const S21Matrix& other);                        // ✅
+  void MulNumber(const double num);                              // ✅
+  void MulMatrix(const S21Matrix& other);                        // ✅
+  S21Matrix Transpose() const noexcept;                          // ❌
+  S21Matrix CalcComplements() const;                             // ❌
+  double Determinant() const;                                    // ❌
+  S21Matrix InverseMatrix() const;                               // ❌
+  S21Matrix MinorMatrix(const int row, const int column) const;  // ❌
 
   // operators
   S21Matrix& operator=(const S21Matrix& other) noexcept;  // ✅
@@ -61,8 +63,16 @@ class S21Matrix {
   bool IsValid() const noexcept;         // ❌
 
  private:
-  void AllocMatrix() noexcept;  // ✅
-  void FreeMatrix() noexcept;   // ✅
+  // helpers
+  void AllocMatrix() noexcept;               // ✅
+  void FreeMatrix() noexcept;                // ✅
+  double ValidInputHelper() const noexcept;  // ✅
+  S21Matrix MinorCalcHelper(const int row,
+                            const int col) const noexcept;            // ✅
+  double DeterminantRecursiveHelper() const;                          // ❌
+  double DeterminantSize2() const noexcept;                           // ✅
+  double DeterminantSize3() const noexcept;                           // ✅
+  double DeterminantSizeLarge(const int matrix_size) const noexcept;  // ✅
   // void FreeRows(int rows);
 };
 

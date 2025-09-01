@@ -1,24 +1,26 @@
+#include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
 
-// int s21_minor_matrix(matrix_t *A, int row, int column, matrix_t *result) {
-//   int exit_code = OK;
-//   if (!s21_is_valid_matrix(A) || !result) {
-//     return INVALID_MATRIX;
-//   }
-//   if (A->rows != A->columns || A->rows < 2 || row < 1 || row > A->rows ||
-//       column < 1 || column > A->columns) {
-//     exit_code = CALC_ERROR;
-//   } else {
-//     exit_code = s21_create_matrix(A->rows - 1, A->columns - 1, result);
-//   }
-//   for (int i = 0, minor_i = 0; i < A->rows && exit_code == OK; ++i) {
-//     if (i == row - 1) continue;
-//     for (int j = 0, minor_j = 0; j < A->columns; ++j) {
-//       if (j == column - 1) continue;
-//       result->matrix[minor_i][minor_j] = A->matrix[i][j];
-//       ++minor_j;
-//     }
-//     ++minor_i;
-//   }
-//   return exit_code;
-// }
+S21Matrix S21Matrix::MinorMatrix(const int row, const int col) const {
+  if (rows_ != cols_ || rows_ < 2 || row < 1 || row > rows_ || col < 1 ||
+      col > cols_) {
+    throw S21MatrixCalcError();
+  }
+  return MinorCalcHelper(row, col);
+}
+
+S21Matrix S21Matrix::MinorCalcHelper(const int row,
+                                     const int col) const noexcept {
+  S21Matrix minor(rows_ - 1, cols_ - 1);
+
+  for (int i = 0, minor_i = 0; i < rows_; ++i) {
+    if (i == row - 1) continue;
+    for (int j = 0, minor_j = 0; j < cols_; ++j) {
+      if (j == col - 1) continue;
+      minor.matrix_[minor_i][minor_j] = matrix_[i][j];
+      ++minor_j;
+    }
+    ++minor_i;
+  }
+  return minor;
+}

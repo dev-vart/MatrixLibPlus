@@ -1,57 +1,55 @@
+#include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
 
-double S21Matrix::Determinant() const { return {}; }
+double S21Matrix::Determinant() const {
+  if (rows_ != cols_) {
+    throw S21MatrixNotSquare();
+  }
+  return DeterminantRecursiveHelper();
+}
 
-// double s21_determinant_recursive(matrix_t *A, int *exit_code);
+double S21Matrix::DeterminantRecursiveHelper() const {
+  int matrix_size = rows_;
+  double det{};
 
-// int s21_determinant(matrix_t *A, double *result) {
-//   int exit_code = OK;
-//   if (!s21_is_valid_matrix(A) || !result) {
-//     return INVALID_MATRIX;
-//   } else if (A->rows != A->columns) {
-//     exit_code = CALC_ERROR;
-//   } else {
-//     double det = s21_determinant_recursive(A, &exit_code);
-//     if (exit_code == OK) {
-//       *result = det;
-//     }
-//   }
-//   return exit_code;
-// }
+  switch (matrix_size) {
+    case 1:
+      det = matrix_[0][0];
+      break;
+    case 2:
+      det = DeterminantSize2();
+      break;
+    case 3:
+      det = DeterminantSize3();
+      break;
+    default:
+      det += DeterminantSizeLarge(matrix_size);
+      break;
+  }
 
-// double s21_determinant_recursive(matrix_t *A, int *exit_code) {
-//   if (*exit_code != OK) {
-//     return 0.0;
-//   }
+  return det;
+}
 
-//   int matrix_size = A->rows;
-//   double det = 0.0;
+double S21Matrix::DeterminantSize2() const noexcept {
+  return matrix_[0][0] * matrix_[1][1] - matrix_[0][1] * matrix_[1][0];
+}
 
-//   if (matrix_size == 1) {
-//     det = A->matrix[0][0];
-//   } else if (matrix_size == 2) {
-//     det = A->matrix[0][0] * A->matrix[1][1] - A->matrix[0][1] *
-//     A->matrix[1][0];
-//   } else if (matrix_size == 3) {
-//     det = A->matrix[0][0] * A->matrix[1][1] * A->matrix[2][2] +
-//           A->matrix[0][1] * A->matrix[1][2] * A->matrix[2][0] +
-//           A->matrix[1][0] * A->matrix[2][1] * A->matrix[0][2] -
-//           A->matrix[0][2] * A->matrix[1][1] * A->matrix[2][0] -
-//           A->matrix[1][2] * A->matrix[2][1] * A->matrix[0][0] -
-//           A->matrix[0][1] * A->matrix[1][0] * A->matrix[2][2];
-//   } else {
-//     for (int j = 0; j < matrix_size && *exit_code == OK; ++j) {
-//       matrix_t minor_matrix = {0};
-//       *exit_code = s21_minor_matrix(A, 1, j + 1, &minor_matrix);
-//       if (*exit_code == OK) {
-//         double minor_det = s21_determinant_recursive(&minor_matrix,
-//         exit_code); if (*exit_code == OK) {
-//           double minor_sign = (j % 2 == 0) ? 1 : -1;
-//           det += minor_sign * A->matrix[0][j] * minor_det;
-//         }
-//       }
-//       s21_remove_matrix(&minor_matrix);
-//     }
-//   }
-//   return det;
-// }
+double S21Matrix::DeterminantSize3() const noexcept {
+  return matrix_[0][0] * matrix_[1][1] * matrix_[2][2] +
+         matrix_[0][1] * matrix_[1][2] * matrix_[2][0] +
+         matrix_[1][0] * matrix_[2][1] * matrix_[0][2] -
+         matrix_[0][2] * matrix_[1][1] * matrix_[2][0] -
+         matrix_[1][2] * matrix_[2][1] * matrix_[0][0] -
+         matrix_[0][1] * matrix_[1][0] * matrix_[2][2];
+}
+
+double S21Matrix::DeterminantSizeLarge(const int matrix_size) const noexcept {
+  double detsum{};
+  for (int j = 0; j < matrix_size; ++j) {
+    S21Matrix minor = MinorCalcHelper(1, j + 1);
+    double minor_det = minor.DeterminantRecursiveHelper();
+    double minor_sign = (j % 2 == 0) ? 1 : -1;
+    detsum += minor_sign * matrix_[0][j] * minor_det;
+  }
+  return detsum;
+}

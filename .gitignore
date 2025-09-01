@@ -58,7 +58,8 @@ dkms.conf
 # other files
 *.out
 test.cpp
+src/minitest.cpp
 *.check
 src/tests/fake_alloc.h
 src/tests/input_test.txt
-Makefile
+# Makefile

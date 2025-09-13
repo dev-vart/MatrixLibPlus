@@ -19,6 +19,12 @@ class S21MatrixInvalidError : public S21MatrixException {
       : S21MatrixException(msg) {}
 };
 
+class S21MatrixNonPositiveSize : public S21MatrixInvalidError {
+ public:
+  explicit S21MatrixNonPositiveSize(const std::string& msg = "")
+      : S21MatrixInvalidError(msg) {}
+};
+
 class S21MatrixCalcError : public S21MatrixException {
  public:
   explicit S21MatrixCalcError(const std::string& msg = "")

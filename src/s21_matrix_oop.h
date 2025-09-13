@@ -2,7 +2,7 @@
 #define S21_MATRIX_OOP_H
 
 // #include <cmath>     // UNCOMMENT LATER
-#include <iostream>  // UNCOMMENT LATER
+// #include <iostream>  // UNCOMMENT LATER
 
 // #include "s21_matrix_exception.h"  // UNCOMMENT LATER
 
@@ -51,8 +51,8 @@ class S21Matrix {
   S21Matrix operator-(const S21Matrix& other) const;      // ✅
   bool operator==(const S21Matrix& other) const;          // ✅
   // operator* : matrix * num; matrix * matrix; num * matrix; // ❌
-  // operator+=                                               // ❌
-  // operator-=                                               // ❌
+  S21Matrix& operator+=(const S21Matrix& other);  // ✅
+  S21Matrix& operator-=(const S21Matrix& other);  // ✅
   // operator*=                                               // ❌
   // operator(i, j)                                           // ❌
 
@@ -60,7 +60,6 @@ class S21Matrix {
   void Fill(const double num) noexcept;  // ✅
   void Input() noexcept;                 // ✅
   void Print() const noexcept;           // ✅
-  bool IsValid() const noexcept;         // ❌
 
  private:
   // helpers
@@ -73,7 +72,6 @@ class S21Matrix {
   double DeterminantSize2() const noexcept;                           // ✅
   double DeterminantSize3() const noexcept;                           // ✅
   double DeterminantSizeLarge(const int matrix_size) const noexcept;  // ✅
-  // void FreeRows(int rows);
 };
 
 #endif

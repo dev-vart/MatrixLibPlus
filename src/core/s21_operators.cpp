@@ -25,6 +25,7 @@ S21Matrix& S21Matrix::operator=(const S21Matrix& other) noexcept {
   return *this;
 }
 
+// std::move
 S21Matrix& S21Matrix::operator=(S21Matrix&& other) noexcept {
   if (this == &other) {
     return *this;
@@ -90,4 +91,32 @@ bool S21Matrix::operator==(const S21Matrix& other) const {
     }
   }
   return true;
+}
+
+S21Matrix& S21Matrix::operator+=(const S21Matrix& other) {
+  if (rows_ != other.rows_ || cols_ != other.cols_) {
+    throw S21MatrixDifferSize();
+  }
+
+  for (int i = 0; i < rows_; ++i) {
+    for (int j = 0; j < cols_; ++j) {
+      matrix_[i][j] += other.matrix_[i][j];
+    }
+  }
+
+  return *this;
+}
+
+S21Matrix& S21Matrix::operator-=(const S21Matrix& other) {
+  if (rows_ != other.rows_ || cols_ != other.cols_) {
+    throw S21MatrixDifferSize();
+  }
+
+  for (int i = 0; i < rows_; ++i) {
+    for (int j = 0; j < cols_; ++j) {
+      matrix_[i][j] -= other.matrix_[i][j];
+    }
+  }
+
+  return *this;
 }

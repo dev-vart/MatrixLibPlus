@@ -1,4 +1,5 @@
 #include <cmath>
+#include <exception>
 
 #include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
@@ -78,7 +79,7 @@ S21Matrix S21Matrix::operator-(const S21Matrix& other) const {
   return result;
 }
 
-bool S21Matrix::operator==(const S21Matrix& other) const {
+bool S21Matrix::operator==(const S21Matrix& other) const noexcept {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
     return false;
   }
@@ -91,6 +92,54 @@ bool S21Matrix::operator==(const S21Matrix& other) const {
     }
   }
   return true;
+}
+
+S21Matrix S21Matrix::operator*(const S21Matrix& other) const {
+  if (cols_ != other.rows_) {
+    throw S21MatrixCalcError();
+  }
+
+  // temp variable - will be destroyed after return
+  S21Matrix result(rows_, other.cols_);
+
+  for (int i = 0; i < rows_; ++i) {
+    for (int j = 0; j < other.cols_; ++j) {
+      result.matrix_[i][j] = 0.0;
+      for (int k = 0; k < cols_; ++k) {
+        result.matrix_[i][j] += matrix_[i][k] * other.matrix_[k][j];
+      }
+    }
+  }
+
+  return result;
+}
+
+// friend func
+S21Matrix operator*(const S21Matrix& m, const double num) noexcept {
+  // temp variable - will be destroyed after return
+  S21Matrix result(m.rows_, m.cols_);
+
+  for (int i = 0; i < m.rows_; ++i) {
+    for (int j = 0; j < m.cols_; ++j) {
+      result.matrix_[i][j] = m.matrix_[i][j] * num;
+    }
+  }
+
+  return result;
+}
+
+// friend func
+S21Matrix operator*(const double num, const S21Matrix& m) noexcept {
+  // temp variable - will be destroyed after return
+  S21Matrix result(m.rows_, m.cols_);
+
+  for (int i = 0; i < m.rows_; ++i) {
+    for (int j = 0; j < m.cols_; ++j) {
+      result.matrix_[i][j] = m.matrix_[i][j] * num;
+    }
+  }
+
+  return result;
 }
 
 S21Matrix& S21Matrix::operator+=(const S21Matrix& other) {
@@ -120,3 +169,39 @@ S21Matrix& S21Matrix::operator-=(const S21Matrix& other) {
 
   return *this;
 }
+
+S21Matrix& S21Matrix::operator*=(const S21Matrix& other) {
+  if (cols_ != other.rows_) {
+    throw S21MatrixCalcError();
+  }
+
+  S21Matrix result(rows_, other.cols_);
+
+  for (int i = 0; i < rows_; ++i) {
+    for (int j = 0; j < other.cols_; ++j) {
+      result.matrix_[i][j] = 0.0;
+      for (int k = 0; k < cols_; ++k) {
+        result.matrix_[i][j] += matrix_[i][k] * other.matrix_[k][j];
+      }
+    }
+  }
+
+  *this = std::move(result);
+
+  return *this;
+}
+
+S21Matrix& S21Matrix::operator*=(const double num) noexcept {
+  for (int i = 0; i < rows_; ++i) {
+    for (int j = 0; j < cols_; ++j) {
+      matrix_[i][j] *= num;
+    }
+  }
+  return *this;
+}
+
+// double& S21Matrix::operator()(const int row, const int col) const { // Can we do A[-1][-1] for getting last elem ?
+//   if (row >= rows_ || col >= cols_) {
+//     throw std::out_of_range("");
+//   }
+// }

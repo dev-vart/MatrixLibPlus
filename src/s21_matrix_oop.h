@@ -26,11 +26,11 @@ class S21Matrix {
 
  public:
   // constructors destructors
-  S21Matrix() noexcept;               // ✅
-  S21Matrix(int rows, int cols);      // ✅
-  S21Matrix(const S21Matrix& other);  // ❌
-  S21Matrix(S21Matrix&& other);       // ❌
-  ~S21Matrix() noexcept;              // ✅
+  S21Matrix() noexcept;                        // ✅
+  S21Matrix(int rows, int cols);               // ✅
+  S21Matrix(const S21Matrix& other) noexcept;  // ✅
+  S21Matrix(S21Matrix&& other) noexcept;       // ✅
+  ~S21Matrix() noexcept;                       // ✅
 
   // core funcs
   bool EqMatrix(const S21Matrix& other) const noexcept;          // ✅
@@ -45,16 +45,29 @@ class S21Matrix {
   S21Matrix MinorMatrix(const int row, const int column) const;  // ✅
 
   // operators
-  S21Matrix& operator=(const S21Matrix& other) noexcept;  // ✅
-  S21Matrix& operator=(S21Matrix&& other) noexcept;       // ✅ // std::move()
-  S21Matrix operator+(const S21Matrix& other) const;      // ✅
-  S21Matrix operator-(const S21Matrix& other) const;      // ✅
-  bool operator==(const S21Matrix& other) const;          // ✅
-  // operator* : matrix * num; matrix * matrix; num * matrix; // ❌
-  S21Matrix& operator+=(const S21Matrix& other);  // ✅
-  S21Matrix& operator-=(const S21Matrix& other);  // ✅
-  // operator*=                                               // ❌
-  // operator(i, j)                                           // ❌
+  S21Matrix& operator=(const S21Matrix& other) noexcept;   // ✅
+  S21Matrix& operator=(S21Matrix&& other) noexcept;        // ✅ // std::move()
+  S21Matrix operator+(const S21Matrix& other) const;       // ✅
+  S21Matrix operator-(const S21Matrix& other) const;       // ✅
+  bool operator==(const S21Matrix& other) const noexcept;  // ✅
+  S21Matrix operator*(const S21Matrix& other) const;       // ✅
+  friend S21Matrix operator*(const S21Matrix& matrix,
+                             const double num) noexcept;  // ✅
+  friend S21Matrix operator*(const double num,
+                             const S21Matrix& matrix) noexcept;  // ✅
+  S21Matrix& operator+=(const S21Matrix& other);                 // ✅
+  S21Matrix& operator-=(const S21Matrix& other);                 // ✅
+  S21Matrix& operator*=(const S21Matrix& other);                 // ✅
+  S21Matrix& operator*=(const double num) noexcept;              // ✅
+  double& operator()(const int row, const int col) const;        // ❌
+
+  // accessors and mutators (getters and setters)
+  int getRows() const noexcept { return rows_; }  // ✅
+  int getCols() const noexcept { return cols_; }  // ✅
+  void setRows(const int rows);                   // ✅
+  void setCols(const int cols);                   // ✅
+  void setSize(const int rows, const int cols);   // ✅
+  void setSize(const int size);                   // ✅
 
   // addon funcs
   void Fill(const double num) noexcept;  // ✅
@@ -72,6 +85,7 @@ class S21Matrix {
   double DeterminantSize2() const noexcept;                           // ✅
   double DeterminantSize3() const noexcept;                           // ✅
   double DeterminantSizeLarge(const int matrix_size) const noexcept;  // ✅
+  void exportTo(const S21Matrix& other) noexcept;                     // ✅
 };
 
 #endif

@@ -63,3 +63,5 @@ src/minitest.cpp
 src/tests/fake_alloc.h
 src/tests/input_test.txt
 # Makefile
+
+materials/build

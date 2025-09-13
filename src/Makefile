@@ -27,14 +27,17 @@ debug:
 
 sani:
 	$(C) $(SANIFLAGS) $(SRCFILES) $(TESTFILES) $(MINITEST) $(LIBS) -o $@ && ./$@
+	rm $@
 
 val:
 	$(C) -g $(CFLAGS) $(SRCFILES) $(TESTFILES) $(MINITEST) $(LIBS) -o $@
 	valgrind $(VALFLAGS) ./$@
+	rm $@
 
 minitest:
 	$(C) $(CFLAGS) $(SRCFILES) $(MINITEST) -o $@
 	./$@
+	rm $@
 
 ##### TESTS #####
 

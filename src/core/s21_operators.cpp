@@ -1,5 +1,6 @@
 #include <cmath>
 #include <exception>
+#include <stdexcept>
 
 #include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
@@ -200,8 +201,10 @@ S21Matrix& S21Matrix::operator*=(const double num) noexcept {
   return *this;
 }
 
-// double& S21Matrix::operator()(const int row, const int col) const { // Can we do A[-1][-1] for getting last elem ?
-//   if (row >= rows_ || col >= cols_) {
-//     throw std::out_of_range("");
-//   }
-// }
+double& S21Matrix::operator()(const int row, const int col)
+    const {  // Can we do A[-1][-1] for getting last elem ?
+  if (row < -rows_ || row >= rows_ || col < -cols_ || col >= cols_) {
+    throw std::out_of_range("Matrix index out of range");
+  }
+  return matrix_[(rows_ + row) % rows_][(cols_ + col) % cols_];
+}

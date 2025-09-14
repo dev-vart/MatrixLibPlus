@@ -1,6 +1,9 @@
 #ifndef S21_MATRIX_OOP_H
 #define S21_MATRIX_OOP_H
 
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
+
 #include <cmath>
 #include <iostream>
 
@@ -75,6 +78,9 @@ class S21Matrix {
   double DeterminantSize3() const noexcept;                           // ✅
   double DeterminantSizeLarge(const int matrix_size) const noexcept;  // ✅
   void ExportTo(const S21Matrix& other) noexcept;                     // ✅
+
+  // friend tests
+  FRIEND_TEST(MainTests, ConstructorsMove);
 };
 
 // ❌ 🟡 ✅

@@ -57,6 +57,7 @@ dkms.conf
 
 # other files
 *.out
+gcov_report
 test.cpp
 src/minitest.cpp
 *.check
@@ -66,4 +67,4 @@ materials/build
 src/sani
 src/val
 src/minitest
-
+Makefile*

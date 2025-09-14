@@ -1,6 +1,5 @@
 #include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
-// #include "../tests/fake_alloc.h"
 
 void S21Matrix::AllocMatrix() noexcept {
   matrix_ = new double*[rows_]();

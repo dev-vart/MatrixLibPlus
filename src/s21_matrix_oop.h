@@ -81,6 +81,24 @@ class S21Matrix {
 
   // friend tests
   FRIEND_TEST(MainTests, ConstructorsMove);
+  FRIEND_TEST(MainTests, Determinant1);
+  FRIEND_TEST(MainTests, Determinant2);
+  FRIEND_TEST(MainTests, DeterminantSize1);
+  FRIEND_TEST(MainTests, DeterminantSize2);
+  FRIEND_TEST(MainTests, MutatorsSetRows);
+  FRIEND_TEST(MainTests, MutatorsSetCols);
+  FRIEND_TEST(MainTests, MutatorsSetSize1);
+  FRIEND_TEST(MainTests, MutatorsSetSize2);
+  FRIEND_TEST(MainTests, MutatorsSetSameRows);
+  FRIEND_TEST(MainTests, MutatorsSetSameCols);
+  FRIEND_TEST(MainTests, MutatorsSetSameSize1);
+  FRIEND_TEST(MainTests, MutatorsSetSameSize2);
+  FRIEND_TEST(MainTests, MutatorsSetRowsError);
+  FRIEND_TEST(MainTests, MutatorsSetColsError);
+  FRIEND_TEST(MainTests, MutatorsSetSize1Error);
+  FRIEND_TEST(MainTests, MutatorsSetSize2Error);
+  FRIEND_TEST(MainTests, OperatorMove);
+  FRIEND_TEST(MainTests, OperatorMove2);
 };
 
 // ❌ 🟡 ✅

@@ -13,13 +13,13 @@ TESTOBJFILES = $(notdir $(TESTFILES:.cpp=.o))
 GCOVOBJ = $(addprefix gcov_report/, $(notdir $(SRCFILES:.cpp=_gcov.o)))
 MINITEST = minitest.cpp
 
-all: s21_matrix.a
+all: s21_matrix_oop.a
 
 ################
 # BUILD
 ################
 
-s21_matrix.a: $(OBJFILES)
+s21_matrix_oop.a: $(OBJFILES)
 	ar rc $@ $(OBJFILES)
 	ranlib $@
 
@@ -83,8 +83,8 @@ minitest: $(OBJFILES)
 # TESTS
 ################
 
-test: $(TESTOBJFILES) s21_matrix.a
-	$(C) $< s21_matrix.a $(TESTLIBS) -o tests/$@
+test: $(TESTOBJFILES) s21_matrix_oop.a
+	$(C) $< s21_matrix_oop.a $(TESTLIBS) -o tests/$@
 	./tests/$@ --gtest_brief=1
 
 %.o: tests/%.cpp
@@ -143,4 +143,4 @@ clean:
 
 clear: clean
 
-.PHONY: s21_matrix.a test debug val sani minitest gcov_report
+.PHONY: s21_matrix_oop.a test debug val sani minitest gcov_report

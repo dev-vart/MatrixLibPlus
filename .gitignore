@@ -58,6 +58,7 @@ dkms.conf
 # other files
 *.out
 gcov_report
+src/tests/test
 src/minitest.cpp
 materials/build
 src/sani

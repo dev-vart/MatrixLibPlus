@@ -81,11 +81,11 @@ class S21Matrix {
   double ValidInputHelper() const noexcept;  // ✅
   S21Matrix MinorCalcHelper(const int row,
                             const int col) const noexcept;            // ✅
-  double DeterminantRecursiveHelper() const;                          // ✅
+  double DeterminantRecursiveHelper() const noexcept;                 // ✅
   double DeterminantSize2() const noexcept;                           // ✅
   double DeterminantSize3() const noexcept;                           // ✅
   double DeterminantSizeLarge(const int matrix_size) const noexcept;  // ✅
-  void exportTo(const S21Matrix& other) noexcept;                     // ✅
+  void ExportTo(const S21Matrix& other) noexcept;                     // ✅
 };
 
 #endif

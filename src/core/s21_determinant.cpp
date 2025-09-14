@@ -9,7 +9,7 @@ double S21Matrix::Determinant() const {
   return DeterminantRecursiveHelper();
 }
 
-double S21Matrix::DeterminantRecursiveHelper() const {
+double S21Matrix::DeterminantRecursiveHelper() const noexcept {
   int matrix_size = rows_;
   double det{};
 

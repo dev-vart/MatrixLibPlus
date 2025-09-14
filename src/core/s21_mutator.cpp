@@ -13,7 +13,7 @@ void S21Matrix::setRows(const int rows) {
 
   S21Matrix result(rows, cols_);
 
-  exportTo(result);
+  ExportTo(result);
 
   *this = std::move(result);
 }
@@ -28,7 +28,7 @@ void S21Matrix::setCols(const int cols) {
 
   S21Matrix result(rows_, cols);
 
-  exportTo(result);
+  ExportTo(result);
 
   *this = std::move(result);
 }
@@ -41,7 +41,7 @@ void S21Matrix::setSize(const int rows, const int cols) {
     return;
   }
   S21Matrix result(rows, cols);
-  exportTo(result);
+  ExportTo(result);
   *this = std::move(result);
 }
 
@@ -53,11 +53,11 @@ void S21Matrix::setSize(const int size) {
     return;
   }
   S21Matrix result(size, size);
-  exportTo(result);
+  ExportTo(result);
   *this = std::move(result);
 }
 
-void S21Matrix::exportTo(const S21Matrix& other) noexcept {
+void S21Matrix::ExportTo(const S21Matrix& other) noexcept {
   for (int i = 0; i < other.rows_; ++i) {
     for (int j = 0; j < other.cols_; ++j) {
       if (i < rows_ && j < cols_) {

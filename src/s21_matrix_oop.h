@@ -39,7 +39,7 @@ class S21Matrix {
   void MulNumber(const double num);                              // ✅
   void MulMatrix(const S21Matrix& other);                        // ✅
   S21Matrix Transpose() const noexcept;                          // ✅
-  S21Matrix CalcComplements() const;                             // ❌
+  S21Matrix CalcComplements() const;                             // ✅
   double Determinant() const;                                    // ✅
   S21Matrix InverseMatrix() const;                               // ❌
   S21Matrix MinorMatrix(const int row, const int column) const;  // ✅
@@ -59,7 +59,7 @@ class S21Matrix {
   S21Matrix& operator-=(const S21Matrix& other);                 // ✅
   S21Matrix& operator*=(const S21Matrix& other);                 // ✅
   S21Matrix& operator*=(const double num) noexcept;              // ✅
-  double& operator()(const int row, const int col) const;        // ❌
+  double& operator()(const int row, const int col) const;        // ✅
 
   // accessors and mutators (getters and setters)
   int getRows() const noexcept { return rows_; }  // ✅

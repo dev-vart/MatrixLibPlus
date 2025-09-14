@@ -1,21 +1,10 @@
 #ifndef S21_MATRIX_OOP_H
 #define S21_MATRIX_OOP_H
 
-// #include <cmath>     // UNCOMMENT LATER
-// #include <iostream>  // UNCOMMENT LATER
+#include <cmath>
+#include <iostream>
 
-// #include "s21_matrix_exception.h"  // UNCOMMENT LATER
-
-// #define OK 0
-// #define INVALID_MATRIX 1
-// #define CALC_ERROR 2
-
-// #define SUCCESS 1
-// #define FAILURE 0
-// #define S21_NULL nullptr
-// #define EPSILON 1e-7
-
-// ❌ 🟡 ✅
+#include "s21_matrix_exception.h"
 
 class S21Matrix {
   static constexpr double kEpsilon = 1e-7;
@@ -87,5 +76,7 @@ class S21Matrix {
   double DeterminantSizeLarge(const int matrix_size) const noexcept;  // ✅
   void ExportTo(const S21Matrix& other) noexcept;                     // ✅
 };
+
+// ❌ 🟡 ✅
 
 #endif

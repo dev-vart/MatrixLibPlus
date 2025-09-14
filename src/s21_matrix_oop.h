@@ -30,7 +30,7 @@ class S21Matrix {
   S21Matrix Transpose() const noexcept;                          // ✅
   S21Matrix CalcComplements() const;                             // ✅
   double Determinant() const;                                    // ✅
-  S21Matrix InverseMatrix() const;                               // ❌
+  S21Matrix InverseMatrix() const;                               // ✅
   S21Matrix MinorMatrix(const int row, const int column) const;  // ✅
 
   // operators

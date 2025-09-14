@@ -120,12 +120,12 @@ gcov_report/%_gcov.o: addon/%.cpp
 
 clangn:
 	cp ../materials/linters/.clang-format .clang-format
-	clang-format-18 -n $(SRCFILES) *.h */*.h
+	clang-format-18 -n $(SRCFILES) *.h
 	rm -rf .clang-format
 
 clangi:
 	cp ../materials/linters/.clang-format .clang-format
-	clang-format-18 -i $(SRCFILES) *.h */*.h
+	clang-format-18 -i $(SRCFILES) *.h
 	rm -rf .clang-format
 
 rebuild: clean all 

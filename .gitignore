@@ -66,5 +66,7 @@ src/tests/input_test.txt
 materials/build
 src/sani
 src/val
+src/msani
+src/mval
 src/minitest
 Makefile*

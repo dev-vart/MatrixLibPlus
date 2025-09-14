@@ -41,7 +41,11 @@ debug:
 # SANITIZER
 ################
 
-sani: $(SANIFILES)
+sani: $(SANIFILES) $(TESTOBJFILES)
+# 	$(C) $(CFLAGS) $(SANIFLAGS) $(SANIFILES) $(MINITEST) -o $@ && ./$@
+	$(C) $(CFLAGS) $(SANIFLAGS) $(SANIFILES) $(TESTOBJFILES) $(TESTLIBS) -o $@ && ./$@ --gtest_brief=1
+
+msani: $(SANIFILES)
 	$(C) $(CFLAGS) $(SANIFLAGS) $(SANIFILES) $(MINITEST) -o $@ && ./$@
 
 %_sani.o: core/%.cpp
@@ -54,7 +58,11 @@ sani: $(SANIFILES)
 # VALGRIND
 ################
 
-val: $(VALFILES)
+val: $(VALFILES) $(TESTOBJFILES)
+	$(C) -g $(CFLAGS) $(VALFILES) $(TESTOBJFILES) $(TESTLIBS) -o $@
+	valgrind $(VALFLAGS) ./$@ --gtest_brief=1
+
+mval: $(VALFILES)
 	$(C) -g $(CFLAGS) $(VALFILES) $(MINITEST) -o $@
 	valgrind $(VALFLAGS) ./$@
 
@@ -77,7 +85,7 @@ minitest: $(OBJFILES)
 
 test: $(TESTOBJFILES) s21_matrix.a
 	$(C) $< s21_matrix.a $(TESTLIBS) -o tests/$@
-	./tests/$@
+	./tests/$@ --gtest_brief=1
 
 %.o: tests/%.cpp
 	$(C) -c $(CFLAGS) $<
@@ -91,7 +99,7 @@ gcov_report: gcov_report_helper
 	./gcov_report/test
 	gcov -l -p -c *.gcno
 	-rm -rf test-asd*
-	gcovr -e "tests/*" --html --html-details -o gcov_report/gcov_report.html
+	gcovr -e "tests/*" --html --html-details -o gcov_report/gcov_report.html	
 	open gcov_report/gcov_report.html 
 
 gcov_report_helper: gcov_report_dir $(GCOVOBJ) $(TESTOBJFILES)

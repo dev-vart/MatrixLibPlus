@@ -3,7 +3,9 @@
 
 void S21Matrix::MulMatrix(const S21Matrix& other) {
   if (cols_ != other.rows_) {
-    throw S21MatrixCalcError();
+    throw S21MatrixCalcError(
+        "Can't multiply given matrices: number of columns in the first matrix "
+        "must be equal to the number of rows in the second matrix");
   }
 
   S21Matrix result(rows_, other.cols_);

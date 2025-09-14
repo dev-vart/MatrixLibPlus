@@ -15,7 +15,7 @@ S21Matrix::S21Matrix() noexcept : rows_(2), cols_(2), matrix_(nullptr) {
 
 S21Matrix::S21Matrix(int rows, int cols) : matrix_(nullptr) {
   if (rows < 1 || cols < 1) {
-    throw S21MatrixInvalidError();
+    throw S21MatrixInvalidError("Matrix size can't be less than 1");
   }
   rows_ = rows;
   cols_ = cols;

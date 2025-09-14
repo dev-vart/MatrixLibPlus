@@ -3,7 +3,8 @@
 
 double S21Matrix::Determinant() const {
   if (rows_ != cols_) {
-    throw S21MatrixNotSquare();
+    throw S21MatrixNotSquare(
+        "Determinant can be calculated for square matrices only");
   }
   return DeterminantRecursiveHelper();
 }

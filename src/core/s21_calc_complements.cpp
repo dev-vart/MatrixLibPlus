@@ -3,7 +3,8 @@
 
 S21Matrix S21Matrix::CalcComplements() const {
   if (rows_ != cols_) {
-    throw S21MatrixNotSquare();
+    throw S21MatrixNotSquare(
+        "Complements can be calculated for square matrices only");
   }
 
   return {};

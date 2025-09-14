@@ -4,7 +4,7 @@
 S21Matrix S21Matrix::MinorMatrix(const int row, const int col) const {
   if (rows_ != cols_ || rows_ < 2 || row < 1 || row > rows_ || col < 1 ||
       col > cols_) {
-    throw S21MatrixCalcError();
+    throw S21MatrixCalcError("Can't calculate a minor for matrix given");
   }
   return MinorCalcHelper(row, col);
 }

@@ -48,7 +48,8 @@ S21Matrix& S21Matrix::operator=(S21Matrix&& other) noexcept {
 
 S21Matrix S21Matrix::operator+(const S21Matrix& other) const {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
-    throw S21MatrixDifferSize();
+    throw S21MatrixDifferSize(
+        "Can't add given matrices: matrices must be of an equal size");
   }
 
   // temp variable - will be destroyed after return
@@ -65,7 +66,8 @@ S21Matrix S21Matrix::operator+(const S21Matrix& other) const {
 
 S21Matrix S21Matrix::operator-(const S21Matrix& other) const {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
-    throw S21MatrixDifferSize();
+    throw S21MatrixDifferSize(
+        "Can't sub given matrices: matrices must be of an equal size");
   }
 
   // temp variable - will be destroyed after return
@@ -97,7 +99,9 @@ bool S21Matrix::operator==(const S21Matrix& other) const noexcept {
 
 S21Matrix S21Matrix::operator*(const S21Matrix& other) const {
   if (cols_ != other.rows_) {
-    throw S21MatrixCalcError();
+    throw S21MatrixCalcError(
+        "Can't multiply given matrices: number of columns in the first matrix "
+        "must be equal to the number of rows in the second matrix");
   }
 
   // temp variable - will be destroyed after return
@@ -145,7 +149,8 @@ S21Matrix operator*(const double num, const S21Matrix& m) noexcept {
 
 S21Matrix& S21Matrix::operator+=(const S21Matrix& other) {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
-    throw S21MatrixDifferSize();
+    throw S21MatrixDifferSize(
+        "Can't add given matrices: matrices must be of an equal size");
   }
 
   for (int i = 0; i < rows_; ++i) {
@@ -159,7 +164,8 @@ S21Matrix& S21Matrix::operator+=(const S21Matrix& other) {
 
 S21Matrix& S21Matrix::operator-=(const S21Matrix& other) {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
-    throw S21MatrixDifferSize();
+    throw S21MatrixDifferSize(
+        "Can't sub given matrices: matrices must be of an equal size");
   }
 
   for (int i = 0; i < rows_; ++i) {
@@ -173,7 +179,9 @@ S21Matrix& S21Matrix::operator-=(const S21Matrix& other) {
 
 S21Matrix& S21Matrix::operator*=(const S21Matrix& other) {
   if (cols_ != other.rows_) {
-    throw S21MatrixCalcError();
+    throw S21MatrixCalcError(
+        "Can't multiply given matrices: number of columns in the first matrix "
+        "must be equal to the number of rows in the second matrix");
   }
 
   S21Matrix result(rows_, other.cols_);

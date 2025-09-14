@@ -3,7 +3,8 @@
 
 void S21Matrix::SumMatrix(const S21Matrix& other) {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
-    throw S21MatrixDifferSize();
+    throw S21MatrixDifferSize(
+        "Can't add given matrices: matrices must be of an equal size");
   }
   for (int i = 0; i < rows_; ++i) {
     for (int j = 0; j < cols_; ++j) {

@@ -1,3 +1,9 @@
+/**
+ * @file transpose.cpp
+ * @brief Реализация метода Transpose класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ */
+
 #include "../s21_matrix_oop.h"
 
 S21Matrix S21Matrix::Transpose() const noexcept {

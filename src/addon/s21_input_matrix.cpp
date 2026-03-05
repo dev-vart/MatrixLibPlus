@@ -1,3 +1,9 @@
+/**
+ * @file input.cpp
+ * @brief Реализация методов Input и ValidInputHelper класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ */
+
 #include <iostream>
 #include <limits>
 

@@ -1,3 +1,12 @@
+/**
+ * @file setter.cpp
+ * @brief Реализация методов изменения размеров матрицы (setters).
+ * @author Давид lubeemka Вартанян
+ * @details Содержит определения методов setRows, setCols, setSize (обе
+ * перегрузки), а также вспомогательного метода ExportTo, который копирует
+ * данные из текущей матрицы в новую при изменении размера.
+ */
+
 #include <exception>
 
 #include "../s21_matrix_exception.h"

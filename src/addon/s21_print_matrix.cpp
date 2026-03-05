@@ -1,3 +1,9 @@
+/**
+ * @file print.cpp
+ * @brief Реализация метода Print класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ */
+
 #include <iostream>
 
 #include "../s21_matrix_oop.h"

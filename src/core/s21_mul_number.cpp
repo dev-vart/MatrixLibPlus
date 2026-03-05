@@ -1,3 +1,9 @@
+/**
+ * @file mul_number.cpp
+ * @brief Реализация метода MulNumber класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ */
+
 #include "../s21_matrix_oop.h"
 
 void S21Matrix::MulNumber(const double num) {

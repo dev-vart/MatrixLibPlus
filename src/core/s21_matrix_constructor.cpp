@@ -1,8 +1,21 @@
+/**
+ * @file matrix_constructor.cpp
+ * @brief Реализация конструкторов и вспомогательных методов выделения памяти
+ * класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ * @details Содержит определения:
+ *          - конструктора по умолчанию;
+ *          - конструктора с параметрами;
+ *          - конструктора копирования;
+ *          - конструктора перемещения;
+ *          - приватного метода AllocMatrix, используемого для выделения памяти.
+ */
+
 #include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
 
 void S21Matrix::AllocMatrix() noexcept {
-  matrix_ = new double*[rows_]();
+  matrix_ = new double*[rows_]();  // () для заполнения нулями
   for (int i = 0; i < rows_; ++i) {
     matrix_[i] = new double[cols_]();
   }

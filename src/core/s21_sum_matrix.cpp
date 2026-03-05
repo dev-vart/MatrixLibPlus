@@ -1,3 +1,9 @@
+/**
+ * @file sum_matrix.cpp
+ * @brief Реализация метода SumMatrix класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ */
+
 #include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
 

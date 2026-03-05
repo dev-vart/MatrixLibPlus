@@ -1,3 +1,19 @@
+/**
+ * @file determinant.cpp
+ * @brief Реализация методов вычисления определителя класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ * @details Содержит определения:
+ *          - публичного метода Determinant(),
+ *          - приватных вспомогательных методов:
+ *              DeterminantRecursiveHelper,
+ *              DeterminantSize2,
+ *              DeterminantSize3,
+ *              DeterminantSizeLarge.
+ *          Алгоритм использует рекурсивное разложение по первой строке
+ *          для матриц размером больше 3, а для размеров 1–3 применяются
+ *          оптимизированные формулы.
+ */
+
 #include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
 

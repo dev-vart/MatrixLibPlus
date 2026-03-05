@@ -1,8 +1,14 @@
+/**
+ * @file eq_matrix.cpp
+ * @brief Реализация метода EqMatrix класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ */
+
 #include <cmath>
 
 #include "../s21_matrix_oop.h"
 
-bool S21Matrix::EqMatrix(const S21Matrix &other) const noexcept {
+bool S21Matrix::EqMatrix(const S21Matrix& other) const noexcept {
   if (rows_ != other.rows_ || cols_ != other.cols_) {
     return false;
   }

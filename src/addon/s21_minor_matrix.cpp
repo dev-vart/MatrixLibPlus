@@ -1,3 +1,10 @@
+/**
+ * @file minor_matrix.cpp
+ * @brief Реализация метода MinorMatrix и вспомогательного метода
+ * MinorCalcHelper класса S21Matrix.
+ * @author Давид lubeemka Вартанян
+ */
+
 #include "../s21_matrix_exception.h"
 #include "../s21_matrix_oop.h"
 

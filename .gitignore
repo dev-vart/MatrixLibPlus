@@ -67,3 +67,4 @@ src/msani
 src/mval
 src/minitest
 Makefile*
+docs/

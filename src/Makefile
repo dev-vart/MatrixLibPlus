@@ -115,6 +115,15 @@ gcov_report/%_gcov.o: addon/%.cpp
 	$(C) -c $(CFLAGS) --coverage -o $@ $<
 
 ################
+# DOXYGEN
+################
+
+doc:
+	rm -rf ../docs/*
+	cd ../ && doxygen Doxyfile
+	open ../docs/html/index.html
+
+################
 # CLANG STYLE
 ################
 
